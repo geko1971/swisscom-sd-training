@@ -1,0 +1,25 @@
+*.log
+*.iml
+target/
+.idea/
+*~
+#ignore eclipse configurations and outputs
+*.classpath
+*.project
+*.token
+*.settings/
+*.metadata/
+
+#ignore intellij configurations and outputs
+*.idea/
+
+#ignoring maven outputs
+**/target/
+**/deploy/
+**/bin
+
+#ignoring .gitignore files in subfolders
+/*/.gitignore
+
+#ignoring PDFs stored by the WireMock PDF mock
+docker/pdf/__files/
