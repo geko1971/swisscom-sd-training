@@ -1,0 +1,24 @@
+{
+  "mappings": [
+    {
+      "request": {
+        "method": "POST",
+        "urlPath": "/api/pdf"
+      },
+      "response": {
+        "status": 200,
+        "transformers": ["pdf-storage-transformer"]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/pdf/[^/]+"
+      },
+      "response": {
+        "status": 200,
+        "transformers": ["pdf-storage-transformer"]
+      }
+    }
+  ]
+}

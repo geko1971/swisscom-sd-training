@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Bean SYSTEM "bean.dtd">
+<Bean>
+  <Name>CPQProductItem</Name>
+  <Solution>CPQ</Solution>
+  <Beanlabel>Product item</Beanlabel>
+  <Description>Configurable product option with a fixed list of values</Description>
+  <Package>com.hcltech.demo.cpq.inventory</Package>
+  <DBTable>CPQ_PRODUCT_ITEM</DBTable>
+  <PKName>CPQ_PRODUCT_ITEM_PK</PKName>
+  <Fields>
+    <Field mandatory="true" update="false">
+      <Name>id</Name>
+      <Column>ID</Column>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>productid</Name>
+      <Column>PRODUCT_ID</Column>
+      <Label>Product ID</Label>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>code</Name>
+      <Column>CODE</Column>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>name</Name>
+      <Column>NAME</Column>
+      <Type>String</Type>
+    </Field>
+    <Field mandatory="false" searchable="false">
+      <Name>allowedvalues</Name>
+      <Column>ALLOWED_VALUES</Column>
+      <Label>Allowed values</Label>
+      <Type>JSON</Type>
+      <JSONConstraintName>CPQ_ITEM_VALUES_JSON</JSONConstraintName>
+      <Description>JSON list of enum values</Description>
+    </Field>
+    <Field>
+      <Name>mandatory</Name>
+      <Column>MANDATORY</Column>
+      <Type>boolean</Type>
+      <Default>false</Default>
+    </Field>
+  </Fields>
+  <Keys>
+    <Key pk="true" unique="true">
+      <KeyField>id</KeyField>
+    </Key>
+    <Key foreignBean="CPQProduct" restrict="true">
+      <FKName>CPQ_ITEM_PRODUCT_FK</FKName>
+      <IndexName>CPQ_ITEM_PRODUCT_IDX</IndexName>
+      <KeyField foreignField="id">productid</KeyField>
+    </Key>
+    <Key unique="true">
+      <UniqueName>CPQ_ITEM_PRODUCT_CODE_UQ</UniqueName>
+      <KeyField>productid</KeyField>
+      <KeyField>code</KeyField>
+    </Key>
+    <Key unique="true">
+      <UniqueName>CPQ_ITEM_PRODUCT_NAME_UQ</UniqueName>
+      <KeyField>productid</KeyField>
+      <KeyField>name</KeyField>
+    </Key>
+  </Keys>
+  <Operations>
+    <Store/>
+    <Update/>
+    <Remove/>
+    <FindBy/>
+  </Operations>
+</Bean>

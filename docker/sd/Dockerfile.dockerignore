@@ -1,0 +1,8 @@
+*
+!target/
+!target/cpq-*.zip
+!docker/
+!docker/sd/
+!docker/sd/deploy-cpq.sh
+!docker/sd/init-ssh.sh
+!docker/sd/license.dat

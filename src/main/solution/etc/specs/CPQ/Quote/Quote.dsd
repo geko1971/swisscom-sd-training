@@ -1,0 +1,105 @@
+DSD_service_specification: V001
+
+package: CPQ::Quote
+name: Quote
+version: 001.02
+description: Configure a catalog product for a quote
+root: true
+default_source: request
+default_activate: false
+update: set
+
+autoname:
+  name: Quote_$random7
+
+parameter_groups:
+  - label: Configuration
+    parameters:
+      - product
+      - baseprice
+      - items
+      - totalitemcost
+
+parameters:
+  product:
+    type: string
+    label: Product
+    optional: false
+    range: $__products
+
+  baseprice:
+    type: integer
+    source: other
+    label: Monthly base price (EUR cents)
+    display: true
+    value: $__catalogproduct.baseprice
+
+  productname:
+    type: string
+    source: other
+    display: never
+    value: $__catalogproduct.name
+
+  items:
+    type: list<string>
+    label: Product items
+    optional: true
+    range: "@sort(@dom($__catalogitems))"
+
+  # The activation workflow writes this subtotal through uploaded_data.
+  totalitemcost:
+    type: integer
+    source: other
+    label: Total item cost (EUR cents)
+
+  # Sort prices by catalog item ID so reordering the selection keeps the same hash.
+  # @firstarg declares the dependency on child prices so price edits can rerun the workflow.
+  itempricefingerprint:
+    type: string
+    source: other
+    display: false
+    value: >-
+      @firstarg(@hash(@foreach(@sort([productitemid], $item), line,
+      @firstdefined($line.price, @tointeger(0)))), $item.price)
+
+  __products:
+    type: map<string>
+    store: false
+    value: "@asmap(@bean(com.hcltech.demo.cpq.inventory.CPQProduct, findAll), id, name)"
+
+  __catalogproduct:
+    type: map<object>
+    store: false
+    value: >-
+      @if(@defined($product),
+      @mapfields(@firstvalue(@bean(com.hcltech.demo.cpq.inventory.CPQProduct, findById, $product)),
+      name, baseprice))
+
+  # Index the selected product's catalog items by code for the picker and component bindings.
+  __catalogitems:
+    type: map<object>
+    store: false
+    value: >-
+      @if(@defined($product),
+      @asmap(@mapfields(@bean(com.hcltech.demo.cpq.inventory.CPQProductItem, findByProductid, $product),
+      code, id, name, allowedvalues), code), {})
+
+  # Map each item name to the enum choices its child can display.
+  __itemoptions:
+    type: map<list<string>>
+    store: false
+    value: "@cpqitemoptions(@rng($__catalogitems))"
+
+  # Each tuple contains a stable component key, name, allowed values, and catalog item ID.
+  __selecteditems:
+    type: list<object>
+    value: "@cpqselecteditems($items, $__catalogitems, $__itemoptions)"
+
+components:
+  item:
+    kind: CPQ::Quote::Item
+    foreach: $__selecteditems
+    parameters:
+      name: $__selecteditems[$index][1]
+      allowedvalues: $__selecteditems[$index][2]
+      productitemid: $__selecteditems[$index][3]

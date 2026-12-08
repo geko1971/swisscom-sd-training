@@ -1,0 +1,57 @@
+name: cpq-demo
+
+services:
+  postgres:
+    image: postgres:15
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: hpsa
+      POSTGRES_USER: hpsa
+      POSTGRES_PASSWORD: ${CPQ_DB_PASSWORD:-cpq-demo}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  sd:
+    platform: linux/amd64
+    image: localhost/cpq-demo_sd:latest
+    hostname: sd
+    build:
+      context: ..
+      dockerfile: docker/sd/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SDCONF_activator_db_hostname: postgres
+      SDCONF_activator_db_vendor: PostgreSQL
+      SDCONF_activator_db_instance: hpsa
+      SDCONF_activator_db_user: hpsa
+      SDCONF_activator_db_password: ${CPQ_DB_PASSWORD:-cpq-demo}
+      SDCONF_activator_create_db_access: "yes"
+      CPQ_PDF_PUBLIC_BASE_URL: ${CPQ_PDF_HOSTNAME:-http://localhost}:${CPQ_PDF_PORT:-15020}
+      LICENSEFILE: /opt/OV/ServiceActivator/license.dat
+    ports:
+      - "2222:22"
+      - "127.0.0.1:${CPQ_SD_PORT:-8081}:8080"
+    volumes:
+      - ../src/main/solution/etc:/solutions/CPQ/etc
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/activator/jsf/login/login.jsf"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 5m
+
+  wiremock-pdf:
+    image: wiremock/wiremock:latest
+    ports:
+      - "${CPQ_PDF_PORT:-15020}:8080"
+    command: ["--global-response-templating", "--disable-gzip", "--verbose", "--extensions", "com.hcltech.demo.pdf.PdfStorageTransformer"]
+    volumes:
+      - ./pdf/__files:/home/wiremock/__files
+      - ./pdf/mappings:/home/wiremock/mappings
+      - ./pdf/extensions:/var/wiremock/extensions

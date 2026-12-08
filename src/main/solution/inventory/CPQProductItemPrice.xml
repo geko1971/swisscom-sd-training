@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Bean SYSTEM "bean.dtd">
+<Bean>
+  <Name>CPQProductItemPrice</Name>
+  <Solution>CPQ</Solution>
+  <Beanlabel>Product item price</Beanlabel>
+  <Description>Charge for a configurable item value</Description>
+  <Package>com.hcltech.demo.cpq.inventory</Package>
+  <DBTable>CPQ_PRODUCT_ITEM_PRICE</DBTable>
+  <PKName>CPQ_PRODUCT_ITEM_PRICE_PK</PKName>
+  <Fields>
+    <Field mandatory="true" update="false">
+      <Name>id</Name>
+      <Column>ID</Column>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>productitemid</Name>
+      <Column>PRODUCT_ITEM_ID</Column>
+      <Label>Product item ID</Label>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>itemvalue</Name>
+      <Column>ITEM_VALUE</Column>
+      <Label>Item value</Label>
+      <Type>String</Type>
+      <Description>Text representation of a configurable value</Description>
+    </Field>
+    <Field>
+      <Name>amount</Name>
+      <Column>AMOUNT</Column>
+      <Type>long</Type>
+      <Description>Price in currency minor units</Description>
+    </Field>
+    <Field>
+      <Name>chargetype</Name>
+      <Column>CHARGE_TYPE</Column>
+      <Label>Charge type</Label>
+      <Type>String</Type>
+    </Field>
+  </Fields>
+  <Keys>
+    <Key pk="true" unique="true">
+      <KeyField>id</KeyField>
+    </Key>
+    <Key foreignBean="CPQProductItem" restrict="true">
+      <FKName>CPQ_ITEM_PRICE_ITEM_FK</FKName>
+      <IndexName>CPQ_ITEM_PRICE_ITEM_IDX</IndexName>
+      <KeyField foreignField="id">productitemid</KeyField>
+    </Key>
+  </Keys>
+  <Operations>
+    <Store/>
+    <Update/>
+    <Remove/>
+    <FindBy/>
+  </Operations>
+</Bean>

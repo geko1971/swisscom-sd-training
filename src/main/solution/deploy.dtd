@@ -1,0 +1,162 @@
+<!--
+  =============================================================================
+    DTD for the HPE Service Activator solution deployment configuration file
+  =============================================================================
+-->
+
+<!-- (c) Copyright 2008-2016 Hewlett Packard Enterprise Development LP -->
+
+<!-- Top-level XML elements -->
+<!ELEMENT Solution (Name, Plugins?, CT?, Third-Party-Lib?, UI?, UIJSF?, Inventory?, Inventory-Trees?, UMM?, Queue?, Workflows?, WS-Descriptors?,
+          Web-Services?, XMaps?, Rules?, Pools?, Config?, Templates?, Designer?, NLS?, Messages?, SQL?, Scripts?, Other?)>
+
+<!-- Solution name -->
+<!ELEMENT Name            (#PCDATA)>
+
+<!-- List of plug-ins -->
+<!ELEMENT Plugins (File*, Core-File*)>
+<!ELEMENT Core-File (#PCDATA)>
+<!ATTLIST Core-File delete (true|false) #IMPLIED>
+
+<!-- List of compound tasks -->
+<!ELEMENT CT (File+)>
+
+<!-- Java classes, archieves, properties, etc. -->
+<!ELEMENT Third-Party-Lib (File+)>
+
+<!-- Custom UI components (JSPs, Java servlets, JavaScripts, etc.) -->
+<!ELEMENT UI (File+)>
+<!ELEMENT UIJSF (File+)>
+
+<!-- Inventory components -->
+<!ELEMENT Inventory      (Resources | Output+)>
+<!ATTLIST Inventory db CDATA #IMPLIED>
+
+<!ELEMENT Resources      (File+)>
+<!ATTLIST Resources xmlpath CDATA #IMPLIED>
+<!ATTLIST Resources classpath CDATA #IMPLIED>
+<!ATTLIST Resources userClasspath CDATA #IMPLIED>
+<!ATTLIST Resources userJsqlPath CDATA #IMPLIED>
+<!ATTLIST Resources deployJSP CDATA #IMPLIED>
+<!ATTLIST Resources deployJSF CDATA #IMPLIED>
+<!ATTLIST Resources overwrite CDATA #IMPLIED>
+<!ATTLIST Resources convertPaths (true|false) #IMPLIED>
+<!ATTLIST Resources outputDir CDATA #IMPLIED>
+<!ATTLIST Resources allDB (true|false) #IMPLIED>
+<!ELEMENT Output         (JAR?, UI-Classes?, JSP?, SQL?, JSF?, JARJSF?, JSF-Classes?)>
+<!ELEMENT JAR            (File+)>
+<!ELEMENT UI-Classes     (File+)>
+<!ELEMENT JSP            (File+)>
+<!ELEMENT JSF            (File+)>
+<!ELEMENT JARJSF         (File+)>
+<!ELEMENT JSF-Classes    (File+)>
+
+<!-- Solution version dependency for the Solution/Inventory/Output element -->
+<!ATTLIST Output depend CDATA #IMPLIED>
+
+<!-- Inventory Trees -->
+<!ELEMENT Inventory-Trees (Tree-File+)>
+<!ELEMENT Tree-File            (#PCDATA)>
+<!ATTLIST Tree-File overwrite (true|false) #IMPLIED>
+<!ATTLIST Tree-File undeployForce CDATA #IMPLIED>
+<!ATTLIST Tree-File delete (true|false) #IMPLIED>
+<!ATTLIST Tree-File ignoreErrors (true|false) #IMPLIED>
+
+<!-- UMM -->
+<!ELEMENT UMM (File+)>
+
+<!-- Queue -->
+<!ELEMENT Queue (File+)>
+
+<!-- List of workflows -->
+<!ELEMENT Workflows (File+)>
+
+<!-- List of WS descriptors  -->
+<!ELEMENT WS-Descriptors (File+)>
+
+<!-- Web Services -->
+<!ELEMENT Web-Services (WSD*, war*)>
+<!ELEMENT WSD          (jar*)>
+<!ATTLIST WSD file CDATA #IMPLIED>
+<!ATTLIST WSD overwrite CDATA #IMPLIED>
+<!ELEMENT jar           (#PCDATA)>
+<!ELEMENT war           (#PCDATA)>
+<!ATTLIST war overwrite CDATA #IMPLIED>
+
+<!-- List of xMaps  -->
+<!ELEMENT XMaps (File+)>
+
+<!-- List of Config (typically used for message syntax validation) -->
+<!ELEMENT Config (File+)>
+
+<!-- List of template files (Java templates, XML/XSL templates, etc.) -->
+<!ELEMENT Templates (File+)>
+
+<!-- List of custom Workflow Designer components (nodes and handlers) -->
+<!ELEMENT Designer (File+)>
+
+<!-- List of localized resource bundle files -->
+<!ELEMENT NLS (File+)>
+
+<!-- List of messages (typically used for testing purposes) -->
+<!ELEMENT Messages (File+)>
+
+<!-- List of Rules  -->
+<!ELEMENT Rules (File+)>
+
+<!-- List of Rules  -->
+<!ELEMENT Pools (File+)>
+
+<!-- SQL files to be executed during the deploy/undeploy process -->
+<!ELEMENT SQL (Deploy*, Undeploy*)>
+<!ELEMENT Deploy          (#PCDATA)>
+<!ATTLIST Deploy db CDATA #IMPLIED>
+<!ATTLIST Deploy fromMajor CDATA #IMPLIED>
+<!ATTLIST Deploy fromMinor CDATA #IMPLIED>
+<!ATTLIST Deploy fromRevision CDATA #IMPLIED>
+<!ATTLIST Deploy toMajor CDATA #IMPLIED>
+<!ATTLIST Deploy toMinor CDATA #IMPLIED>
+<!ATTLIST Deploy toRevision CDATA #IMPLIED>
+<!ATTLIST Deploy numeric CDATA #IMPLIED>
+<!ATTLIST Deploy ignoreErrors (true|false) #IMPLIED>
+<!ATTLIST Deploy dbVendor CDATA #IMPLIED>
+
+<!ELEMENT Undeploy        (#PCDATA)>
+<!ATTLIST Undeploy db CDATA #IMPLIED>
+<!ATTLIST Undeploy dbVendor CDATA #IMPLIED>
+
+<!-- Custom scripts to be executed before and after the deploy and undeploy operation -->
+<!ELEMENT Scripts (Before-Deploy?, After-Deploy?, Before-Undeploy?, After-Undeploy?)>
+<!ELEMENT Before-Deploy     (Script-Name, Argument*)>
+<!ELEMENT After-Deploy      (Script-Name, Argument*)>
+<!ELEMENT Before-Undeploy   (Script-Name, Argument*)>
+<!ELEMENT After-Undeploy    (Script-Name, Argument*)>
+<!ELEMENT Script-Name   (#PCDATA)>
+<!ELEMENT Script-Type   (#PCDATA)>
+<!ELEMENT Argument      (#PCDATA)>
+<!-- Solution version dependency for the elements:
+         Solution/Scripts/Before-Deploy/Script-Name
+         Solution/Scripts/After-Deploy/Script-Name
+         Solution/Scripts/Before-Undeploy/Script-Name
+         Solution/Scripts/After-Undeploy/Script-Name
+-->
+<!ATTLIST Script-Name type (filesystem|database|both) #IMPLIED>
+
+<!-- Files to copied to and from custom locations -->
+<!ELEMENT Other (Copy+)>
+<!ELEMENT Copy            (#PCDATA)>
+<!ATTLIST Copy src CDATA #REQUIRED>
+<!ATTLIST Copy dest CDATA #REQUIRED>
+<!ATTLIST Copy overwrite (true|false) #IMPLIED>
+<!ATTLIST Copy directory (true|false) #IMPLIED>
+<!ATTLIST Copy executable (true|false) #IMPLIED>
+<!ATTLIST Copy delete (true|false) #IMPLIED>
+<!ATTLIST Copy ignoreErrors (true|false) #IMPLIED>
+
+<!-- Miscellaneous -->
+<!ELEMENT File            (#PCDATA)>
+<!ATTLIST File overwrite (true|false) #IMPLIED>
+<!ATTLIST File solution (true|false) #IMPLIED>
+<!ATTLIST File delete (true|false) #IMPLIED>
+<!ATTLIST File executable (true|false) #IMPLIED>
+<!ATTLIST File ignoreErrors (true|false) #IMPLIED>

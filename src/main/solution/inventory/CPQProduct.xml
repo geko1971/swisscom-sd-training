@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Bean SYSTEM "bean.dtd">
+<Bean>
+  <Name>CPQProduct</Name>
+  <Solution>CPQ</Solution>
+  <Beanlabel>Product</Beanlabel>
+  <Description>Commercial product in the CPQ catalog</Description>
+  <Package>com.hcltech.demo.cpq.inventory</Package>
+  <DBTable>CPQ_PRODUCT</DBTable>
+  <PKName>CPQ_PRODUCT_PK</PKName>
+  <Fields>
+    <Field mandatory="true" update="false">
+      <Name>id</Name>
+      <Column>ID</Column>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>code</Name>
+      <Column>CODE</Column>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>name</Name>
+      <Column>NAME</Column>
+      <Type>String</Type>
+    </Field>
+    <Field mandatory="false">
+      <Name>description</Name>
+      <Column>DESCRIPTION</Column>
+      <Type>String(2000)</Type>
+    </Field>
+    <Field>
+      <Name>baseprice</Name>
+      <Column>BASE_PRICE</Column>
+      <Label>Base price</Label>
+      <Type>long</Type>
+      <Description>Price in currency minor units</Description>
+    </Field>
+  </Fields>
+  <Keys>
+    <Key pk="true" unique="true">
+      <KeyField>id</KeyField>
+    </Key>
+    <Key>
+      <IndexName>CPQ_PRODUCT_CODE_IDX</IndexName>
+      <KeyField>code</KeyField>
+    </Key>
+  </Keys>
+  <Operations>
+    <Store/>
+    <Update/>
+    <Remove/>
+    <FindBy/>
+  </Operations>
+</Bean>

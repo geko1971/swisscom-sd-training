@@ -1,0 +1,43 @@
+DSD_service_specification: V001
+
+package: CPQ::Quote
+name: Item
+version: 001.00
+description: A configurable catalog item on a quote
+root: false
+default_source: request
+default_activate: false
+
+parameters:
+  productitemid:
+    type: string
+    source: parent
+    display: false
+
+  name:
+    type: string
+    source: parent
+
+  allowedvalues:
+    type: list<string>
+    source: parent
+    display: false
+
+  selectedvalue:
+    type: string
+    label: Selected value
+    optional: true
+    range: $allowedvalues
+
+  # Look up the monthly surcharge. A value with no recurring price has zero surcharge.
+  # Leave the price empty until the user selects a value.
+  price:
+    type: integer
+    label: Monthly surcharge (EUR cents)
+    source: other
+    value: >-
+      @if(@defined($productitemid, $selectedvalue),
+      @bind([prices, @map(@foreach(
+      @bean(com.hcltech.demo.cpq.inventory.CPQProductItemPrice, findByProductitemid, $productitemid),
+      charge, @if(@eq($charge.chargetype, RECURRING), [$charge.itemvalue, $charge.amount])))],
+      @firstdefined($prices[$selectedvalue], 0)))

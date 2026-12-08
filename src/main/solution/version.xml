@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Version SYSTEM "version.dtd">
+
+<Version>
+  <Solution-Name>CPQ</Solution-Name>
+  <Label>CPQ</Label>
+  <Major>${parsedVersion.majorVersion}</Major>
+  <Minor>${parsedVersion.minorVersion}</Minor>
+  <Revision>${parsedVersion.incrementalVersion}</Revision>
+</Version>
