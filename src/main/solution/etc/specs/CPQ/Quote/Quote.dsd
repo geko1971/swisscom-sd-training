@@ -12,6 +12,14 @@ update: set
 autoname:
   name: Quote_$random7
 
+workflows:
+  PROVISIONED_activate:
+    workflow: CPQ_CalculateQuoteItemTotal
+    input:
+      - itempricefingerprint
+    output:
+      - totalitemcost
+
 parameter_groups:
   - label: Configuration
     parameters:
