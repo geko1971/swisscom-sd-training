@@ -103,3 +103,9 @@ components:
       name: $__selecteditems[$index][1]
       allowedvalues: $__selecteditems[$index][2]
       productitemid: $__selecteditems[$index][3]
+
+  discount:
+    kind: CPQ::Quote::Discount
+    when: "@gt(@size($__selecteditems), 2)"
+    parameters:
+      code: PROMO_2026

@@ -22,3 +22,9 @@ VALUES
     ('price-4', 'item-3', 'GOLD', 5000, 'RECURRING', '0'),
     ('price-5', 'item-4', 'true', 4000, 'RECURRING', '0')
 ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO cpq_discount (id, name, discount_type, discount_value, isparent__)
+VALUES
+    ('NEW_CUSTOMER', 'New customer discount', 'PERCENTAGE', 1000, '0'),
+    ('PROMO_2026', 'Promotional discount', 'FIXED', 2000, '0')
+ON CONFLICT (id) DO NOTHING;

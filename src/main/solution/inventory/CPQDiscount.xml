@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Bean SYSTEM "bean.dtd">
+<Bean>
+  <Name>CPQDiscount</Name>
+  <Solution>CPQ</Solution>
+  <Beanlabel>Discount</Beanlabel>
+  <Description>Commercial discount</Description>
+  <Package>com.hcltech.demo.cpq.inventory</Package>
+  <DBTable>CPQ_DISCOUNT</DBTable>
+  <PKName>CPQ_DISCOUNT_PK</PKName>
+  <Fields>
+    <Field mandatory="true" update="false">
+      <Name>id</Name>
+      <Column>ID</Column>
+      <Label>Discount code</Label>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>name</Name>
+      <Column>NAME</Column>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>discounttype</Name>
+      <Column>DISCOUNT_TYPE</Column>
+      <Label>Discount type</Label>
+      <Type>String</Type>
+    </Field>
+    <Field>
+      <Name>discountvalue</Name>
+      <Column>DISCOUNT_VALUE</Column>
+      <Label>Discount value</Label>
+      <Type>long</Type>
+      <Description>Currency minor units for a fixed discount or basis points for a percentage discount</Description>
+    </Field>
+  </Fields>
+  <Keys>
+    <Key pk="true" unique="true">
+      <KeyField>id</KeyField>
+    </Key>
+  </Keys>
+  <Operations>
+    <Store/>
+    <Update/>
+    <Remove/>
+    <FindBy/>
+  </Operations>
+</Bean>

@@ -1,0 +1,39 @@
+DSD_service_specification: V001
+
+package: CPQ::Quote
+name: Discount
+version: 001.00
+description: The promotional discount for a qualifying quote
+root: false
+default_source: other
+default_activate: false
+
+parameters:
+  code:
+    type: string
+    label: Discount code
+    source: parent
+
+  name:
+    type: string
+    value: $__catalogdiscount.name
+
+  discounttype:
+    type: string
+    label: Discount type
+    value: $__catalogdiscount.discounttype
+
+  discountvalue:
+    type: integer
+    label: Discount value
+    description: Currency minor units for a fixed discount or basis points for a percentage discount
+    value: $__catalogdiscount.discountvalue
+
+  # The code supplied by Quote is the primary key in the discount catalog.
+  __catalogdiscount:
+    type: map<object>
+    store: false
+    value: >-
+      @if(@defined($code),
+      @mapfields(@firstvalue(@bean(com.hcltech.demo.cpq.inventory.CPQDiscount, findById, $code)),
+      name, discounttype, discountvalue))
