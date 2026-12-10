@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workflow SYSTEM "workflow.dtd">
+
+<Workflow Init-On-Startup="false" Unique="false" auditEnabled="true" auditStateChangeEvent="false" autoAuditEnabled="true" disablePersistence="true" statEnabled="true">
+   <Name>CPQ_GenerateQuotePdf</Name>
+   <Solution>CPQ</Solution>
+   <Start-Node>Load Quote</Start-Node>
+   <Nodes>
+      <Process-Node disablePersistence="true">
+         <Name>Load Quote</Name>
+         <Action>
+            <Class-Name>com.hp.ov.activator.mwfm.component.builtin.InvokeMethod</Class-Name>
+            <Param name="bean" value="constant:com.hcltech.demo.cpq.pdf.SdQuoteReader"/>
+            <Param name="method" value="constant:findQuote"/>
+            <Param name="throw_excep" value="constant:true"/>
+            <Param name="arg0" value="SERVICE_ID"/>
+            <Param name="variable" value="quote"/>
+         </Action>
+         <Next-Node>Generate PDF</Next-Node>
+      </Process-Node>
+      <Process-Node disablePersistence="true">
+         <Name>Generate PDF</Name>
+         <Action>
+            <Class-Name>com.hcltech.demo.cpq.pdf.GenerateQuotePdf</Class-Name>
+            <Param name="quote" value="quote"/>
+            <Param name="pdfBase64" value="pdfBase64"/>
+         </Action>
+         <Next-Node>Upload PDF</Next-Node>
+      </Process-Node>
+      <Process-Node disablePersistence="true">
+         <Name>Upload PDF</Name>
+         <Action>
+            <Class-Name>com.hp.ov.activator.mwfm.component.builtin.InvokeMethod</Class-Name>
+            <Param name="bean" value="constant:com.hcltech.demo.cpq.pdf.QuotePdfStorage"/>
+            <Param name="method" value="constant:upload"/>
+            <Param name="throw_excep" value="constant:true"/>
+            <Param name="arg0" value="constant:pdfBase64"/>
+            <Param name="arg1" value="skip_activation"/>
+            <Param name="variable" value="uploaded_data"/>
+         </Action>
+         <Next-Node>Return success</Next-Node>
+      </Process-Node>
+      <Process-Node disablePersistence="true">
+         <Name>Return success</Name>
+         <Action>
+            <Class-Name>com.hp.ov.activator.mwfm.component.builtin.MultiAssign</Class-Name>
+            <Param name="value0" value="constant:SUCCESS"/>
+            <Param name="variable0" value="Result"/>
+         </Action>
+      </Process-Node>
+   </Nodes>
+   <Error-Handler>
+      <Name>ExceptionHandler</Name>
+      <Class-Name>com.hp.ov.activator.ci.cieh.exceptions.Handler</Class-Name>
+   </Error-Handler>
+   <End-Handler>
+      <Name>ExceptionHandler backstop</Name>
+      <Class-Name>com.hp.ov.activator.ci.cieh.exceptions.Handler</Class-Name>
+   </End-Handler>
+   <End-Handler>
+      <Name>SyncHandler</Name>
+      <Class-Name>com.hp.ov.activator.mwfm.component.builtin.SyncHandler</Class-Name>
+      <Param name="job_id" value="controller_job_id"/>
+      <Param name="queue" value="sync_queue"/>
+      <Param name="sync" value="syncParent"/>
+      <Param name="variable0" value="Result"/>
+      <Param name="variable1" value="OperatorMessage"/>
+      <Param name="variable2" value="CustomerMessage"/>
+      <Param name="variable3" value="uploaded_data"/>
+      <Param name="variable4" value="ErrorUID"/>
+      <Param name="variable5" value="ErrorParameters"/>
+   </End-Handler>
+   <Case-Packet>
+      <Variable name="ANNOTATION" type="String"/>
+      <Variable name="BREAK_POINT" type="String"/>
+      <Variable name="CustomerMessage" type="String"/>
+      <Variable name="DEADLOCK" type="Boolean"/>
+      <Variable name="DEFAULT_ROLE" type="String"/>
+      <Variable name="DISABLE_PERSISTENCE" type="Boolean"/>
+      <Variable name="EMPTY_STRING" type="String"/>
+      <Variable name="ETC" type="String"/>
+      <Variable name="EX_STEP_NAME" type="String"/>
+      <Variable name="ErrorParameters" type="String"/>
+      <Variable name="ErrorUID" type="String"/>
+      <Variable name="FILE_URL_PREFIX" type="String"/>
+      <Variable name="HOST_NAME" type="String"/>
+      <Variable name="JOB_ID" type="Integer"/>
+      <Variable name="KILLED" type="Boolean"/>
+      <Variable name="KILL_ROLE" type="String"/>
+      <Variable name="MACRO_OUTPUT" type="Object"/>
+      <Variable name="MASTER_CHILD_JOBS" type="Object"/>
+      <Variable name="MUTEX" type="Boolean"/>
+      <Variable name="NULL" type="Object"/>
+      <Variable name="OperatorMessage" type="String"/>
+      <Variable name="PRIORITY" type="Integer"/>
+      <Variable name="RESERVATIONS" type="Object"/>
+      <Variable name="RESPONSE_OBJ" type="Object"/>
+      <Variable name="RET_TEXT" type="String"/>
+      <Variable name="RET_VALUE" type="Integer"/>
+      <Variable name="RUNTIME" type="Object"/>
+      <Variable name="Result" type="String"/>
+      <Variable name="SCHEDULED_INFO" type="Object"/>
+      <Variable name="SERVICE_ID" type="String"/>
+      <Variable name="SOLUTION_ETC" type="String"/>
+      <Variable name="SOLUTION_NAME" type="String"/>
+      <Variable name="SOLUTION_VAR" type="String"/>
+      <Variable name="SOR_ID" type="Integer"/>
+      <Variable name="START_ROLE" type="String"/>
+      <Variable name="START_TIME" type="Integer"/>
+      <Variable name="STATUS" type="String"/>
+      <Variable name="STEP_NAME" type="String"/>
+      <Variable name="SUBSTEP" type="String"/>
+      <Variable name="THROW_EXCEP" type="Boolean"/>
+      <Variable name="TIMEOUT" type="Boolean"/>
+      <Variable name="TRACE_ROLE" type="String"/>
+      <Variable name="UNIQUE_WORKFLOW" type="Integer"/>
+      <Variable name="VAR" type="String"/>
+      <Variable name="WORKFLOW_EXCEPTION" type="Object"/>
+      <Variable name="WORKFLOW_EXECUTION_STATUS" type="String"/>
+      <Variable name="WORKFLOW_NAME" type="String"/>
+      <Variable name="WORKFLOW_ORDER_ID" type="String"/>
+      <Variable name="WORKFLOW_STATE" type="String"/>
+      <Variable name="WORKFLOW_TYPE" type="String"/>
+      <Variable name="WORKFLOW_VERSION" type="Integer"/>
+      <Variable name="action" type="String"/>
+      <Variable name="activation_description" type="String"/>
+      <Variable name="activation_major_code" type="Integer"/>
+      <Variable name="activation_minor_code" type="Integer"/>
+      <Variable name="connect" type="Object"/>
+      <Variable name="controller_job_id" type="Integer"/>
+      <Variable name="entity" type="String"/>
+      <Variable name="message_url" type="String"/>
+      <Variable name="quote" type="Object"/>
+      <Variable name="pdfBase64" type="String"/>
+      <Variable name="meta_data" type="Object"/>
+      <Variable name="module_name" type="String"/>
+      <Variable name="service" type="Object"/>
+      <Variable name="skip_activation" type="Boolean"/>
+      <Variable name="syncChild" type="Boolean"/>
+      <Variable name="syncParent" type="Boolean"/>
+      <Variable name="sync_queue" type="String"/>
+      <Variable name="uploaded_data" type="Object"/>
+      <Variable name="zystem" type="Object"/>
+   </Case-Packet>
+   <Initial-Case-Packet>
+      <Variable-Value name="FILE_URL_PREFIX" value="file://"/>
+      <Variable-Value name="SOLUTION_NAME" value="CPQ"/>
+      <Variable-Value name="WORKFLOW_NAME" value="CPQ_GenerateQuotePdf"/>
+      <Variable-Value name="WORKFLOW_VERSION" value="-1"/>
+      <Variable-Value name="syncChild" value="true"/>
+      <Variable-Value name="syncParent" value="true"/>
+      <Variable-Value name="sync_queue" value="activate_queue"/>
+   </Initial-Case-Packet>
+   <Coordinates>
+      <Position>
+         <Name>Load Quote</Name>
+         <X>50</X>
+         <Y>30</Y>
+         <Width>120</Width>
+         <Height>32</Height>
+      </Position>
+      <Position>
+         <Name>Generate PDF</Name>
+         <X>220</X>
+         <Y>30</Y>
+         <Width>120</Width>
+         <Height>32</Height>
+      </Position>
+      <Position>
+         <Name>Upload PDF</Name>
+         <X>390</X>
+         <Y>30</Y>
+         <Width>120</Width>
+         <Height>32</Height>
+      </Position>
+      <Position>
+         <Name>Return success</Name>
+         <X>560</X>
+         <Y>30</Y>
+         <Width>120</Width>
+         <Height>32</Height>
+      </Position>
+      <Arrows>
+         <Name>Load Quote</Name>
+         <True-Arrow>
+            <Type>0</Type>
+            <DeltaX>0</DeltaX>
+            <DeltaY>0</DeltaY>
+         </True-Arrow>
+         <False-Arrow>
+            <Type>0</Type>
+            <DeltaX>0</DeltaX>
+            <DeltaY>0</DeltaY>
+         </False-Arrow>
+      </Arrows>
+      <Arrows>
+         <Name>Generate PDF</Name>
+         <True-Arrow>
+            <Type>0</Type>
+            <DeltaX>0</DeltaX>
+            <DeltaY>0</DeltaY>
+         </True-Arrow>
+         <False-Arrow>
+            <Type>0</Type>
+            <DeltaX>0</DeltaX>
+            <DeltaY>0</DeltaY>
+         </False-Arrow>
+      </Arrows>
+      <Arrows>
+         <Name>Upload PDF</Name>
+         <True-Arrow>
+            <Type>0</Type>
+            <DeltaX>0</DeltaX>
+            <DeltaY>0</DeltaY>
+         </True-Arrow>
+         <False-Arrow>
+            <Type>0</Type>
+            <DeltaX>0</DeltaX>
+            <DeltaY>0</DeltaY>
+         </False-Arrow>
+      </Arrows>
+      <Arrows>
+         <Name>Return success</Name>
+         <True-Arrow>
+            <Type>0</Type>
+            <DeltaX>0</DeltaX>
+            <DeltaY>0</DeltaY>
+         </True-Arrow>
+         <False-Arrow>
+            <Type>0</Type>
+            <DeltaX>0</DeltaX>
+            <DeltaY>0</DeltaY>
+         </False-Arrow>
+      </Arrows>
+   </Coordinates>
+</Workflow>
