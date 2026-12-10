@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE WorkflowComponent SYSTEM "../builtin/workflowComponent.dtd">
+
+<WorkflowComponent>
+  <Name>GenerateQuotePdf</Name>
+  <NodeDescription>Renders a CPQ Quote as a Base64-encoded PDF.</NodeDescription>
+  <ClassName>com.hcltech.demo.cpq.pdf.GenerateQuotePdf</ClassName>
+  <Type>ProcessNode</Type>
+  <DisablePersistence>true</DisablePersistence>
+  <Params>
+    <Param Style="variable" Type="Object" Required="true">
+      <Name>quote</Name>
+      <Description>The committed CPQ Quote object loaded from the SD inventory.</Description>
+    </Param>
+    <Param Style="variable" Type="String" Required="true">
+      <Name>pdfBase64</Name>
+      <Description>The case-packet variable that receives the PDF as Base64.</Description>
+    </Param>
+  </Params>
+</WorkflowComponent>
