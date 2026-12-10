@@ -20,6 +20,22 @@ workflows:
     output:
       - totalitemcost
 
+operations:
+  generatepdf:
+    label: Generate PDF
+    state: [PROVISIONED, ACTIVE]
+    async: never
+    contract: activation
+    workflow: CPQ_GenerateQuotePdf
+    output:
+      pdffilename:
+        type: string
+        label: PDF filename
+      pdfurl:
+        type: string
+        label: Download PDF
+        displayclasses: [hyperlink]
+
 parameter_groups:
   - label: Configuration
     parameters:
