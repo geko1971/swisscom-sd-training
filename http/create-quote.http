@@ -1,0 +1,81 @@
+### Create a CPQ Quote through the Service Director REST API
+#
+# Run the requests in order with the IntelliJ HTTP Client and select the "local" environment.
+# Put your SD password in http/http-client.private.env.json (see README, chapter 4).
+#
+# Item components are keyed by "i-" + Base64(catalog item ID), as computed by @cpqselecteditems:
+#   item-1 TECHNOLOGY -> i-aXRlbS0x
+#   item-2 BANDWIDTH  -> i-aXRlbS0y
+#   item-3 SLA        -> i-aXRlbS0z
+#   item-4 BACKUP     -> i-aXRlbS00
+
+### 1. Get an authentication token
+POST {{host}}/v2/tokens
+Content-Type: application/json
+
+{
+  "auth": {
+    "passwordCredentials": {
+      "username": "{{username}}",
+      "password": "{{password}}"
+    },
+    "tenantName": "{{tenant}}"
+  }
+}
+
+> {%
+    client.test("Token issued", () => client.assert(response.status === 200, "HTTP " + response.status));
+    client.global.set("token", response.body.access.token.id);
+%}
+
+### 2. Create a Quote for Business Internet with three configured options
+# Three items make the PROMO_2026 discount component apply.
+# The child "item" components get their selected value through "item[<key>].selectedvalue".
+POST {{host}}/v2/{{tenant}}/services
+X-Auth-Token: {{token}}
+Content-Type: application/json
+
+{
+  "service": {
+    "transactionid": "create-quote-{{$uuid}}",
+    "service": {
+      "servicetype": "CPQ::Quote::Quote",
+      "metadata": {
+        "desiredstate": "ACTIVE",
+        "product": "product-1",
+        "items": ["TECHNOLOGY", "BANDWIDTH", "SLA"],
+        "item[i-aXRlbS0x].selectedvalue": "FTTH",
+        "item[i-aXRlbS0y].selectedvalue": "1G",
+        "item[i-aXRlbS0z].selectedvalue": "GOLD"
+      }
+    }
+  }
+}
+
+> {%
+    client.test("Quote created", () => client.assert(response.status === 200, "HTTP " + response.status));
+    const quote = response.body.service.serviceresponse[0];
+    client.test("Quote is ACTIVE", () => client.assert(quote.state === "ACTIVE", "State " + quote.state));
+    client.global.set("servicename", quote.servicename);
+%}
+
+### 3. Read the Quote back: totalitemcost is 8000 (1G 3000 + GOLD 5000)
+GET {{host}}/v2/{{tenant}}/services/{{servicename}}
+X-Auth-Token: {{token}}
+
+> {%
+    const metadata = response.body.service.serviceresponse.metadata;
+    client.test("Item total calculated", () => client.assert(metadata.totalitemcost === 8000, "totalitemcost " + metadata.totalitemcost));
+%}
+
+### 4. Generate the Quote PDF and open pdfurl in a browser
+PUT {{host}}/v2/{{tenant}}/services/{{servicename}}/operation/generatepdf?fullmeta=true
+X-Auth-Token: {{token}}
+Content-Type: application/json
+
+{
+  "service": {
+    "transactionid": "quote-pdf-{{$uuid}}",
+    "service": {}
+  }
+}

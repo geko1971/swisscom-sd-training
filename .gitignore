@@ -23,3 +23,6 @@ target/
 
 #ignoring PDFs stored by the WireMock PDF mock
 docker/pdf/__files/
+
+#ignoring private IntelliJ HTTP Client environments
+http-client.private.env.json

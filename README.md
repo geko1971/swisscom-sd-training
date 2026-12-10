@@ -28,6 +28,20 @@ git checkout feature/chapter-2
 
 Set up the environment first, as described in [Demo setup for participants](#demo-setup-for-participants). The *Catalog inventory model* and *Download a quote PDF* sections describe the complete solution, as it is at the end of the course.
 
+### Chapter 4: create a Quote through the REST API
+
+`http/create-quote.http` is an IntelliJ HTTP Client file. It gets a token, creates an `ACTIVE` Quote for *Business Internet* with three configured options, reads the Quote back to check `totalitemcost`, and runs **Generate PDF**. Before you run it, create `http/http-client.private.env.json` with your SD password. Git ignores this file.
+
+```json
+{
+  "local": {
+    "password": "<your SD admin password>"
+  }
+}
+```
+
+Then select the `local` environment and run the requests in order.
+
 ## Demo setup for participants
 
 Follow these steps in order to build the CPQ solution and run it in a local Service Director (SD) environment.
